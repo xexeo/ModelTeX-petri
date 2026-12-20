@@ -1,112 +1,116 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ModelTeX-petri — Petri Nets &amp; CPN for LaTeX/TikZ</title>
-  <meta name="description" content="LaTeX/TikZ package for Place/Transition (P/T) Petri Nets and Colored Petri Nets (CPN) on modeltex-base OMG DD 1.1.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <style>
-    :root { --accent:#880E4F; --ink:#1B2540; --muted:#4F5D75; --bg:#ffffff; --alt:#f8fafc; --border:#e2e8f0; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
-    .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
-    .hero { padding:52px 0 42px; text-align:center; border-bottom:1px solid var(--border); background:linear-gradient(180deg,var(--alt),var(--bg)); position:relative; }
-    .hero img { max-width:420px; width:88%; height:auto; margin:0 auto 18px; display:block; }
-    .badge { display:inline-block; padding:4px 12px; border-radius:999px; background:#FCE4EC; color:var(--accent); font-weight:700; font-size:.82rem; margin-bottom:12px; }
-    h1 { font-size:2rem; margin-bottom:10px; }
-    h2 { font-size:1.45rem; margin-bottom:12px; color:var(--ink); }
-    h3 { font-size:1.1rem; margin:24px 0 8px; color:var(--accent); }
-    .lead { color:var(--muted); max-width:700px; margin:0 auto 20px; font-size:1.05rem; }
-    .cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-    .btn { padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; font-size:.94rem; }
-    .btn-primary { background:var(--accent); color:#fff; }
-    .btn-secondary { background:#fff; color:var(--ink); border:1px solid var(--border); }
-    section { padding:44px 0; border-bottom:1px solid var(--border); }
-    section.alt { background:var(--alt); }
-    .fig { background:#fff; border:1px solid var(--border); border-radius:10px; padding:18px; text-align:center; margin:12px 0 20px; }
-    .fig img { max-width:100%; height:auto; }
-    pre { background:#102030; color:#e6eef7; padding:14px 16px; border-radius:8px; overflow-x:auto; font-size:.86rem; margin:8px 0 14px; }
-    code { font-family:ui-monospace,Consolas,monospace; }
-    table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--border); border-radius:8px; overflow:hidden; font-size:.92rem; margin-top:12px; }
-    th, td { padding:10px 14px; border-bottom:1px solid var(--border); text-align:left; }
-    th { background:#FCE4EC; color:var(--ink); }
-    .lang { position:absolute; top:16px; right:20px; font-size:.85rem; }
-    .lang a { color:var(--accent); font-weight:600; text-decoration:none; }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>modeltex-petri — Petri Nets &amp; Colored Petri Nets (CPN) for LaTeX &amp; TikZ</title>
+  <meta name="description" content="Place/Transition (P/T) Petri Nets and Colored Petri Nets (CPN) for LaTeX and TikZ, built on the OMG Diagram Definition 1.1 core of modeltex-base.">
+  <meta name="author" content="Geraldo Xexéo">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-petri/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-petri/pt/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./">
+        <img src="favicon.svg" alt="modeltex-petri icon">
+        <span>ModelTeX<span class="suffix">-petri</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#examples">Examples</a>
+        <a href="#install">Install</a>
+        <a href="manual.pdf">Manual PDF</a>
+        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
+        <span class="lang-switch" aria-label="Language">
+          <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
+          <a href="pt/"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
   <main>
     <section class="hero">
-      <div class="lang"><a href="pt/">PT-BR</a></div>
       <div class="wrap">
-        <img src="logo.svg" alt="ModelTeX-petri">
-        <span class="badge">v0.1.0 · OMG DD 1.1 · pdfLaTeX &amp; LuaLaTeX</span>
-        <h1>Petri Nets &amp; Colored Petri Nets (CPN)</h1>
-        <p class="lead">Unified LaTeX/TikZ package for Place/Transition (P/T) Petri Nets (ISO/IEC 15909-1; Murata 1989) and Colored Petri Nets (Jensen &amp; Kristensen 2009), built on <code>modeltex-base</code>.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="manual.pdf">PDF Manual</a>
-          <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-petri">GitHub ↗</a>
-          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX family ↗</a>
+        <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-petri logo"></div>
+        <div class="badges">
+          <span class="badge stable">v0.1.0 · OMG DD 1.1</span>
+          <span class="badge">ISO/IEC 15909-1 &amp; CPN</span>
+          <span class="badge">pdfLaTeX &amp; LuaLaTeX</span>
+          <span class="badge">LPPL 1.3c</span>
+        </div>
+        <h1>Petri Nets &amp; Colored Petri Nets in native LaTeX &amp; TikZ</h1>
+        <p class="lead">Draw Place/Transition (P/T) Petri Nets and Colored Petri Nets (CPN) following ISO/IEC 15909-1, Murata (1989), and Jensen &amp; Kristensen (2009), built natively on the OMG Diagram Definition 1.1 core of <code>modeltex-base</code> — with graphical tokens, capacities, inhibitor arcs, guards, color sets, initial markings, and pure black-and-white <code>monochrome</code> output.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="manual.pdf">Read the 4-Phase Manual (PDF)</a>
+          <a class="btn btn-secondary" href="#examples">Explore Examples</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="overview">
+      <div class="wrap">
+        <h2 class="sec-title">Unified P/T and CPN Vocabulary over OMG DD 1.1</h2>
+        <p class="sec-sub">Generated from a single 4-phase literate source (<code>modeltex-petri.dtx</code>) with a 5-test executable verification suite.</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">Places &amp; Tokens</span>
+            <h3>P/T Markings &amp; CPN Color Sets</h3>
+            <p><code>\Place</code> renders 0–5 graphical dots or numeric counts, capacities (<code>cap=</code>), plus CPN <code>colorset=</code>, <code>init=</code>, and <code>marking=</code> inscriptions.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Transitions</span>
+            <h3>Timed, Immediate &amp; Guarded</h3>
+            <p><code>\Transition</code> supports horizontal/vertical orientations, <code>immediate</code> thin bars, <code>substitution</code> double frames, and CPN <code>guard=</code> / <code>action=</code>.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Arcs &amp; Validation</span>
+            <h3>Weighted, Inhibitor &amp; Reset Arcs</h3>
+            <p><code>\Arc</code>, <code>\InhibitorArc</code>, <code>\ResetArc</code>, and <code>\ReadArc</code> with OMG DD endpoint checks, curved routing, and strict <code>[monochrome]</code> output.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="examples">
       <div class="wrap">
-        <h2>Examples</h2>
-        <h3>Place/Transition (P/T) Producer–Consumer Net</h3>
-        <pre><code>\begin{petrinet}
-  \PetriPlace[at={(0,0)},tokens=2]{p1}{Ready}
-  \PetriTransition[at={(2.4,0)}]{t1}{$t_1$}
-  \PetriPlace[at={(4.8,0)},tokens=1,capacity=3]{p2}{Buffer}
-  \PetriTransition[at={(7.2,0)},immediate]{t2}{$t_2$}
-  \PetriPlace[at={(9.6,0)},tokens=0]{p3}{Done}
-  \PetriArc{p1}{t1}{}  \PetriArc{t1}{p2}{2}  \PetriArc{p2}{t2}{}  \PetriArc{t2}{p3}{}
-  \PetriInhibitor[route=curved,bend=32]{p3}{t1}{}
-\end{petrinet}</code></pre>
-        <div class="fig"><img src="ex-pt.png" alt="Place/Transition Petri net example"></div>
-
-        <h3>Colored Petri Net (CPN) Protocol</h3>
-        <pre><code>\begin{cpnnet}
-  \CPNPlace[at={(0,0)},colorset=INTxDATA,init={1`(1,"A")}]{send}{Packets\\to Send}
-  \CPNTransition[at={(4.6,0)},guard={n&gt;0}]{tx}{Transmit}
-  \CPNPlace[at={(9.2,0)},colorset=INTxDATA,port=out]{net}{Network}
-  \CPNArc{send}{tx}{(n,d)}  \CPNArc{tx}{net}{(n,d)}
-  \CPNDecl[at={(4.6,-2.5)}]{decl}{colset INTxDATA = product INT * DATA;\\var n: INT; var d: DATA;}
-\end{cpnnet}</code></pre>
-        <div class="fig"><img src="ex-cpn.png" alt="Colored Petri Net example"></div>
-
-        <h3>Pure Black-and-White (<code>monochrome</code>)</h3>
-        <pre><code>\begin{petrinet}[monochrome]
-  \PetriPlace[at={(0,0)},tokens=3]{p1}{Idle}
-  \PetriTransition[at={(2.6,0)},enabled]{t1}{Start}
-  \PetriPlace[at={(5.2,0)},tokens=1,capacity=2]{p2}{Active}
-  \PetriTransition[at={(7.8,0)}]{t2}{Finish}
-  \PetriArc{p1}{t1}{}  \PetriArc{t1}{p2}{}  \PetriArc{p2}{t2}{}
-  \PetriArc[route=curved,bend=28]{t2}{p1}{}
-\end{petrinet}</code></pre>
-        <div class="fig"><img src="ex-monochrome.png" alt="Pure black-and-white Petri net example"></div>
+        <h2 class="sec-title">Rendered Petri Net &amp; CPN Examples</h2>
+        <p class="sec-sub">Compiled directly from the standalone examples in <code>examples/</code> and verified on both pdfLaTeX and LuaLaTeX.</p>
+        <div class="cards-2">
+          <article class="card">
+            <span class="pill-tag">P/T Petri Net · ISO/IEC 15909-1</span>
+            <h3>Producer–Consumer Buffer with Inhibitor Arc</h3>
+            <div class="fig"><img src="ex-pt.png" alt="Place/Transition Petri Net example"></div>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Colored Petri Net · Jensen &amp; Kristensen</span>
+            <h3>Typed Packet Protocol with Guards &amp; Arc Expressions</h3>
+            <div class="fig"><img src="ex-cpn.png" alt="Colored Petri Net example"></div>
+          </article>
+          <article class="card wide">
+            <span class="pill-tag">Monochrome · Print-Ready</span>
+            <h3>Pure Black-and-White Mode (<code>\begin{petrinet}[monochrome]</code>)</h3>
+            <div class="fig"><img src="ex-monochrome.png" alt="Pure black-and-white Petri Net example"></div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="alt" id="commands">
+    <section class="alt" id="install">
       <div class="wrap">
-        <h2>Commands</h2>
-        <table>
-          <thead><tr><th>Command</th><th>Profile</th><th>Description</th></tr></thead>
-          <tbody>
-            <tr><td><code>\PetriPlace[opts]{id}{label}</code></td><td>P/T</td><td>Place circle with <code>tokens=</code> (dots or number) and <code>capacity=</code></td></tr>
-            <tr><td><code>\PetriTransition[opts]{id}{label}</code></td><td>P/T</td><td>Transition (<code>vertical</code>, <code>horizontal</code>, <code>box</code>, <code>immediate</code>, <code>timed</code>, <code>enabled</code>)</td></tr>
-            <tr><td><code>\PetriArc</code> / <code>\PetriInhibitor</code> / <code>\PetriReset</code> / <code>\PetriRead</code></td><td>P/T</td><td>Weighted, inhibitor (open circle), reset (double head), and read arcs</td></tr>
-            <tr><td><code>\CPNPlace[opts]{id}{label}</code></td><td>CPN</td><td>Oval place with <code>colorset=</code>, <code>init=</code>, <code>marking=</code>, <code>port=</code>, <code>fusion=</code></td></tr>
-            <tr><td><code>\CPNTransition[opts]{id}{label}</code></td><td>CPN</td><td>Transition with <code>guard=</code>, <code>time=</code>, and hierarchical <code>subpage=</code></td></tr>
-            <tr><td><code>\CPNArc</code> / <code>\CPNBidirArc</code> / <code>\CPNDecl</code></td><td>CPN</td><td>Arc expressions, bidirectional test arcs, and ML declaration blocks</td></tr>
-          </tbody>
-        </table>
+        <h2 class="sec-title">Build &amp; Verify</h2>
+        <p class="sec-sub">Requires <code>modeltex-base</code> v0.6.5+. Extract the package and test suite from <code>modeltex-petri.dtx</code>:</p>
+        <pre><code>latex modeltex-petri.ins
+pdflatex -halt-on-error modeltex-petri-tests.tex
+lualatex -halt-on-error modeltex-petri-tests.tex
+lualatex modeltex-petri.dtx</code></pre>
       </div>
     </section>
   </main>
+
   <script src="https://xexeo.github.io/assets/header.js" defer></script>
   <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
   <script src="https://xexeo.github.io/assets/footer.js" defer></script>
