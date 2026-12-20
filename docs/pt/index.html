@@ -11,33 +11,99 @@
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
     .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
-    .hero { padding:56px 0 44px; text-align:center; border-bottom:1px solid var(--border); background:linear-gradient(180deg,var(--alt),var(--bg)); }
-    .hero img { max-width:420px; width:88%; height:auto; margin:0 auto 20px; display:block; }
-    .badge { display:inline-block; padding:4px 12px; border-radius:999px; background:#FCE4EC; color:var(--accent); font-weight:700; font-size:.85rem; margin-bottom:14px; }
+    .hero { padding:52px 0 42px; text-align:center; border-bottom:1px solid var(--border); background:linear-gradient(180deg,var(--alt),var(--bg)); position:relative; }
+    .hero img { max-width:420px; width:88%; height:auto; margin:0 auto 18px; display:block; }
+    .badge { display:inline-block; padding:4px 12px; border-radius:999px; background:#FCE4EC; color:var(--accent); font-weight:700; font-size:.82rem; margin-bottom:12px; }
     h1 { font-size:2rem; margin-bottom:10px; }
-    .lead { color:var(--muted); max-width:680px; margin:0 auto 22px; font-size:1.05rem; }
+    h2 { font-size:1.45rem; margin-bottom:12px; color:var(--ink); }
+    h3 { font-size:1.1rem; margin:24px 0 8px; color:var(--accent); }
+    .lead { color:var(--muted); max-width:700px; margin:0 auto 20px; font-size:1.05rem; }
     .cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
     .btn { padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; font-size:.94rem; }
     .btn-primary { background:var(--accent); color:#fff; }
     .btn-secondary { background:#fff; color:var(--ink); border:1px solid var(--border); }
-    section { padding:44px 0; }
+    section { padding:44px 0; border-bottom:1px solid var(--border); }
+    section.alt { background:var(--alt); }
+    .fig { background:#fff; border:1px solid var(--border); border-radius:10px; padding:18px; text-align:center; margin:12px 0 20px; }
+    .fig img { max-width:100%; height:auto; }
+    pre { background:#102030; color:#e6eef7; padding:14px 16px; border-radius:8px; overflow-x:auto; font-size:.86rem; margin:8px 0 14px; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+    table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--border); border-radius:8px; overflow:hidden; font-size:.92rem; margin-top:12px; }
+    th, td { padding:10px 14px; border-bottom:1px solid var(--border); text-align:left; }
+    th { background:#FCE4EC; color:var(--ink); }
     .lang { position:absolute; top:16px; right:20px; font-size:.85rem; }
     .lang a { color:var(--accent); font-weight:600; text-decoration:none; }
   </style>
 </head>
 <body>
   <main>
-    <section class="hero" style="position:relative;">
+    <section class="hero">
       <div class="lang"><a href="../">EN</a></div>
       <div class="wrap">
         <img src="../logo.svg" alt="ModelTeX-petri">
-        <span class="badge">Em desenvolvimento</span>
+        <span class="badge">v0.1.0 · OMG DD 1.1 · pdfLaTeX e LuaLaTeX</span>
         <h1>Redes de Petri e Redes de Petri Coloridas (CPN)</h1>
-        <p class="lead">Redes de Petri Lugar/Transição (P/T) e Redes de Petri Coloridas (CPN) em LaTeX/TikZ, construídas sobre a arquitetura OMG Diagram Definition 1.1 do <code>modeltex-base</code>. Atualmente em desenvolvimento.</p>
+        <p class="lead">Pacote LaTeX/TikZ unificado para Redes de Petri Lugar/Transição (P/T) (ISO/IEC 15909-1; Murata 1989) e Redes de Petri Coloridas (Jensen &amp; Kristensen 2009), construído sobre <code>modeltex-base</code>.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-petri">Repositório GitHub ↗</a>
+          <a class="btn btn-primary" href="../manual.pdf">Manual em PDF</a>
+          <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-petri">GitHub ↗</a>
           <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/pt/">Família ModelTeX ↗</a>
         </div>
+      </div>
+    </section>
+
+    <section id="examples">
+      <div class="wrap">
+        <h2>Exemplos</h2>
+        <h3>Rede Lugar/Transição (P/T) Produtor–Consumidor</h3>
+        <pre><code>\begin{petrinet}
+  \PetriPlace[at={(0,0)},tokens=2]{p1}{Ready}
+  \PetriTransition[at={(2.4,0)}]{t1}{$t_1$}
+  \PetriPlace[at={(4.8,0)},tokens=1,capacity=3]{p2}{Buffer}
+  \PetriTransition[at={(7.2,0)},immediate]{t2}{$t_2$}
+  \PetriPlace[at={(9.6,0)},tokens=0]{p3}{Done}
+  \PetriArc{p1}{t1}{}  \PetriArc{t1}{p2}{2}  \PetriArc{p2}{t2}{}  \PetriArc{t2}{p3}{}
+  \PetriInhibitor[route=curved,bend=32]{p3}{t1}{}
+\end{petrinet}</code></pre>
+        <div class="fig"><img src="../ex-pt.png" alt="Exemplo de rede de Petri Lugar/Transição"></div>
+
+        <h3>Rede de Petri Colorida (CPN)</h3>
+        <pre><code>\begin{cpnnet}
+  \CPNPlace[at={(0,0)},colorset=INTxDATA,init={1`(1,"A")}]{send}{Packets\\to Send}
+  \CPNTransition[at={(4.6,0)},guard={n&gt;0}]{tx}{Transmit}
+  \CPNPlace[at={(9.2,0)},colorset=INTxDATA,port=out]{net}{Network}
+  \CPNArc{send}{tx}{(n,d)}  \CPNArc{tx}{net}{(n,d)}
+  \CPNDecl[at={(4.6,-2.5)}]{decl}{colset INTxDATA = product INT * DATA;\\var n: INT; var d: DATA;}
+\end{cpnnet}</code></pre>
+        <div class="fig"><img src="../ex-cpn.png" alt="Exemplo de Rede de Petri Colorida"></div>
+
+        <h3>Preto e branco puro (<code>monochrome</code>)</h3>
+        <pre><code>\begin{petrinet}[monochrome]
+  \PetriPlace[at={(0,0)},tokens=3]{p1}{Idle}
+  \PetriTransition[at={(2.6,0)},enabled]{t1}{Start}
+  \PetriPlace[at={(5.2,0)},tokens=1,capacity=2]{p2}{Active}
+  \PetriTransition[at={(7.8,0)}]{t2}{Finish}
+  \PetriArc{p1}{t1}{}  \PetriArc{t1}{p2}{}  \PetriArc{p2}{t2}{}
+  \PetriArc[route=curved,bend=28]{t2}{p1}{}
+\end{petrinet}</code></pre>
+        <div class="fig"><img src="../ex-monochrome.png" alt="Exemplo de rede de Petri em preto e branco puro"></div>
+      </div>
+    </section>
+
+    <section class="alt" id="commands">
+      <div class="wrap">
+        <h2>Comandos</h2>
+        <table>
+          <thead><tr><th>Comando</th><th>Perfil</th><th>Descrição</th></tr></thead>
+          <tbody>
+            <tr><td><code>\PetriPlace[opts]{id}{rótulo}</code></td><td>P/T</td><td>Lugar circular com <code>tokens=</code> (pontos ou número) e <code>capacity=</code></td></tr>
+            <tr><td><code>\PetriTransition[opts]{id}{rótulo}</code></td><td>P/T</td><td>Transição (<code>vertical</code>, <code>horizontal</code>, <code>box</code>, <code>immediate</code>, <code>timed</code>, <code>enabled</code>)</td></tr>
+            <tr><td><code>\PetriArc</code> / <code>\PetriInhibitor</code> / <code>\PetriReset</code> / <code>\PetriRead</code></td><td>P/T</td><td>Arcos com peso, inibidor (círculo aberto), reset (seta dupla) e leitura</td></tr>
+            <tr><td><code>\CPNPlace[opts]{id}{rótulo}</code></td><td>CPN</td><td>Lugar oval com <code>colorset=</code>, <code>init=</code>, <code>marking=</code>, <code>port=</code>, <code>fusion=</code></td></tr>
+            <tr><td><code>\CPNTransition[opts]{id}{rótulo}</code></td><td>CPN</td><td>Transição com <code>guard=</code>, <code>time=</code> e <code>subpage=</code> hierárquica</td></tr>
+            <tr><td><code>\CPNArc</code> / <code>\CPNBidirArc</code> / <code>\CPNDecl</code></td><td>CPN</td><td>Expressões de arco, arcos bidirecionais de teste e blocos de declaração ML</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
   </main>
