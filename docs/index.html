@@ -12,41 +12,29 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap nav">
-      <a class="nav-brand" href="./">
-        <img src="favicon.svg" alt="modeltex-petri icon">
-        <span>ModelTeX<span class="suffix">-petri</span></span>
-      </a>
-      <nav class="nav-links">
-        <a href="#overview">Overview</a>
-        <a href="#examples">Examples</a>
-        <a href="#install">Install</a>
-        <a href="manual.pdf">Manual PDF</a>
-        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
-        <span class="lang-switch" aria-label="Language">
-          <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
-          <a href="pt/"><span class="flag flag-br"></span>PT-BR</a>
-        </span>
-      </nav>
-    </div>
-  </header>
-
   <main>
     <section class="hero">
       <div class="wrap">
+        <div class="hero-languages">
+          <span class="lang-switch" aria-label="Language">
+          <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
+          <a href="pt/"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
+        </div>
         <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-petri logo"></div>
+        <h1>Petri Nets &amp; Colored Petri Nets in native LaTeX &amp; TikZ</h1>
+        <p class="lead">Draw Place/Transition (P/T) Petri Nets and Colored Petri Nets (CPN) following ISO/IEC 15909-1, Murata (1989), and Jensen &amp; Kristensen (2009), built natively on the OMG Diagram Definition 1.1 core of <code>modeltex-base</code> — with graphical tokens, capacities, inhibitor arcs, guards, color sets, initial markings, and pure black-and-white <code>monochrome</code> output.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-petri">GitHub</a>
+          <a class="btn btn-secondary" href="manual.pdf">Manual</a>
+          <a class="btn btn-secondary" href="#quick-reference">Quick Reference</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
+        </div>
         <div class="badges">
           <span class="badge stable">v0.1.0 · OMG DD 1.1</span>
           <span class="badge">ISO/IEC 15909-1 &amp; CPN</span>
           <span class="badge">pdfLaTeX &amp; LuaLaTeX</span>
           <span class="badge">LPPL 1.3c</span>
-        </div>
-        <h1>Petri Nets &amp; Colored Petri Nets in native LaTeX &amp; TikZ</h1>
-        <p class="lead">Draw Place/Transition (P/T) Petri Nets and Colored Petri Nets (CPN) following ISO/IEC 15909-1, Murata (1989), and Jensen &amp; Kristensen (2009), built natively on the OMG Diagram Definition 1.1 core of <code>modeltex-base</code> — with graphical tokens, capacities, inhibitor arcs, guards, color sets, initial markings, and pure black-and-white <code>monochrome</code> output.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="manual.pdf">Read the 4-Phase Manual (PDF)</a>
-          <a class="btn btn-secondary" href="#examples">Explore Examples</a>
         </div>
       </div>
     </section>
@@ -107,6 +95,25 @@
 pdflatex -halt-on-error modeltex-petri-tests.tex
 lualatex -halt-on-error modeltex-petri-tests.tex
 lualatex modeltex-petri.dtx</code></pre>
+      </div>
+    </section>
+    <section class="alt" id="quick-reference">
+      <div class="wrap">
+        <h2 class="sec-title">Quick Reference</h2>
+        <p>Load the package in the preamble. The example below uses <code>\PetriPlace</code>, <code>\PetriTransition</code>, <code>\PetriArc</code>, <code>tokens</code>.</p>
+        <pre><code>\usepackage{modeltex-petri}
+
+\begin{petrinet}[monochrome]
+  \PetriPlace[at={(0,0)},tokens=3]{p1}{Idle}
+  \PetriTransition[at={(2.6,0)},enabled]{t1}{Start}
+  \PetriPlace[at={(5.2,0)},tokens=1,capacity=2]{p2}{Active}
+  \PetriTransition[at={(7.8,0)}]{t2}{Finish}
+  \PetriArc{p1}{t1}{}
+  \PetriArc{t1}{p2}{}
+  \PetriArc{p2}{t2}{}
+  \PetriArc[route=curved,bend=28]{t2}{p1}{}
+\end{petrinet}</code></pre>
+        <p><a href="manual.pdf">Full command list in the manual</a></p>
       </div>
     </section>
   </main>
